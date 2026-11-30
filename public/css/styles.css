@@ -19,6 +19,22 @@
   box-sizing: border-box;
 }
 
+@font-face{
+  font-family: "inter";
+  src: url("../fonts/inter-v20-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "inter";
+  src:url("../fonts/inter-v20-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
   margin: 0;
   font-family:
@@ -436,7 +452,7 @@ img {
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -900,10 +916,7 @@ img {
     display: none;
   }
 
-  .playbook-grid {
-    flex-direction: column;
-    display: flex;
-  }
+
 
   .contact-layout {
     grid-template-columns: 1fr;
