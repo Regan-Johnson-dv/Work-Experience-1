@@ -21,12 +21,21 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
   background: var(--cream);
+}
+
+.fa-bars {
+  display: none;
 }
 
 h1,
@@ -159,7 +168,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -172,14 +187,23 @@ img {
   padding: 0;
 }
 
+.nav-links--column {
+  flex-direction: column;
+}
+
 .nav-links a {
   color: var(--ink);
   text-decoration: none;
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
+}
+
+.nav-links--column a {
+  flex-direction: column;
+  color: #fff;
 }
 
 .site-header--home {
@@ -193,7 +217,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -201,7 +231,7 @@ img {
 }
 
 .site-header--home nav {
-  min-width: 0;
+  min-width: auto;
 }
 
 .site-header--home .nav-links {
@@ -339,7 +369,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -458,7 +488,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -493,6 +523,57 @@ img {
 .cta-body h2 {
   margin: 0;
   max-width: 620px;
+}
+
+.menu {
+  background-color: #1f1a17;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  display: none;
+  border: #000000 4px solid;
+  overflow: hidden;
+  font-size: 20px;
+  line-height: 3;
+}
+
+.menu--open {
+  display: flex;
+}
+
+.fa-x, .menu__close {
+  position: fixed;
+  right: 2%;
+  top: 2%;
+  cursor: pointer;
+  color: #fff;
+}
+
+.menu__close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  padding: 0;
+}
+
+
+.menu h2 {
+  font-size: 38px;
+  line-height: 3;
+  color: #ffffff;
+}
+
+.menu .btn {
+  padding: 5px 80px;
+  color: #fafafa;
+}
+
+.menu .btn:hover {
+  color: #fff;
 }
 
 /* Page header (inner pages) */
@@ -746,6 +827,42 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1200px) {
+  .hero-inner {
+    display: flex;
+    flex-direction: column-reverse;
+    margin: 0 auto;
+  }
+
+  .hero-media {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 992px) {
+  .site-header--home .nav-links a {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .site-header--home .nav-links .btn {
+    margin-left: 10px;
+    font-size: 14px;
+  }
+
+  .hero-text h1 {
+    font-size: 39px;
+  }
+
+  .hero-text .lead {
+    font-size: 16px;
+  }
+
+
+
+
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -769,8 +886,23 @@ img {
     order: 0;
   }
 
+  .fa-bars {
+    display: block;
+    font-size: 20px;
+    color: #fff;
+  }
+
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-header--home .nav-links {
+    display: none;
+  }
+
+  .playbook-grid {
+    flex-direction: column;
+    display: flex;
   }
 
   .contact-layout {
@@ -781,6 +913,39 @@ img {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
+}
+
+@media (max-width: 625px) {
+  .hero-text h1 {
+        margin-bottom: 6px;
+  }
+
+  .section-intro {
+    margin-bottom: 24px;
+  }
+
+  .section-intro h2 {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .trust-list {
+    font-size: 14px;
+  }
+
+  .feature-row h3 {
+    font-size: 18px;
+  }
+
+  .feature-row p {
+    font-size: 16px;
+  }
+
+  .feature-row a {
+    font-size: 16px;
+  }
+
+
 }
 
 @media (max-width: 480px) {
