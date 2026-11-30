@@ -9,4 +9,4 @@ function closeMenu(event) {
   menuEl.classList.remove("menu--open")
 }
 
-// menu--open
+
