@@ -724,6 +724,16 @@ img {
   margin: 0;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+} 
+
 /* Contact */
 
 .contact-layout {
