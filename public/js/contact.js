@@ -1,17 +1,31 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
-
+const hp = document.getElementById('website') // Honeypot field
+const loadedAt = Date.now();
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+
+
+    if (hp.value !== "" || Date.now() - loadedAt < 3000) {
+       form.reset();
+    statusEl.textContent = "Thanks, we'll be in touch within one business day.";
+    statusEl.classList.add('form-status--success');
+    return; // Ignore submission if honeypot is filled or form is submitted too quickly
+  }
+
 
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   statusEl.textContent = '';
   statusEl.className = 'form-status';
 
-  const data = Object.fromEntries(new FormData(form));
 
-  try {
+
+  const data = Object.fromEntries(new FormData(form));
+  data.loadedAt = loadedAt;
+  
+
+    try {
     const response = await fetch('/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -32,4 +46,4 @@ form.addEventListener('submit', async (event) => {
   } finally {
     button.disabled = false;
   }
-});
+  });
